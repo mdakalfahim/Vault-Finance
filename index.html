@@ -3,78 +3,80 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#100d2b">
 <title>Vault Finance</title>
 <style>
 :root{
-  --bg:#0c0a20;--panel:#171432;--panel2:#211d48;
-  --line:#383260;--text:#f5f3ff;--muted:#aaa5ca;
-  --primary:#8875ff;--primary2:#6552df;
-  --green:#42d6a4;--red:#ff718c;--yellow:#f6ca72;
-  --radius:18px;
+ --bg:#0c0a20;--panel:#191638;--panel2:#211d48;--line:#393260;
+ --text:#f5f3ff;--muted:#aaa5ca;--primary:#8875ff;
+ --green:#42d6a4;--red:#ff718c;--yellow:#f6ca72;--radius:17px
 }
 *{box-sizing:border-box}
-body{margin:0;background:linear-gradient(145deg,#0c0a20,#151039 55%,#0b1025);color:var(--text);font-family:Inter,Arial,sans-serif;min-height:100vh}
+body{margin:0;background:linear-gradient(145deg,#0c0a20,#151039 55%,#0b1025);color:var(--text);font-family:Arial,Inter,sans-serif;min-height:100vh}
 button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-.app{max-width:1250px;margin:auto;padding:18px}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
-.brand{display:flex;align-items:center;gap:12px}
-.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#a493ff,#5943ce);display:grid;place-items:center;font-size:23px;box-shadow:0 8px 28px #7660ff44}
-h1{font-size:21px;margin:0;letter-spacing:.3px}
-.subtitle{color:var(--muted);font-size:12px;margin-top:4px}
-.header-actions{display:flex;gap:8px;align-items:center}
-select,input,textarea{background:#100e29;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:11px;outline:none;width:100%;min-width:0}
-input:focus,select:focus,textarea:focus{border-color:var(--primary)}
-button{border:0;border-radius:11px;padding:11px 15px;background:var(--primary);color:white;font-weight:650}
+button{cursor:pointer;border:0;border-radius:10px;padding:10px 14px;background:var(--primary);color:white;font-weight:650}
 button:hover{filter:brightness(1.12)}
+button:disabled{opacity:.35;cursor:not-allowed}
 button.secondary{background:#29244f;border:1px solid var(--line);color:var(--text)}
-button.danger{background:#64263e;color:#ffdce4}
-button.success{background:#17694f}
-button.small{padding:7px 10px;font-size:12px}
-nav{display:flex;gap:7px;overflow-x:auto;padding:5px 0 14px;scrollbar-width:thin}
-nav button{white-space:nowrap;background:#191638;color:var(--muted);border:1px solid var(--line);font-size:13px}
-nav button.active{background:linear-gradient(135deg,#8875ff,#5946cb);color:white;border-color:transparent}
+button.danger{background:#64263e;color:#ffe0e7}
+button.success{background:#17694f;color:white}
+button.small{padding:7px 9px;font-size:11px}
+input,select,textarea{background:#100e29;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px;width:100%;min-width:0;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--primary)}
+.app{max-width:1250px;margin:auto;padding:18px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#a493ff,#5943ce);display:grid;place-items:center;font-size:24px}
+h1{font-size:21px;margin:0}.subtitle{font-size:12px;color:var(--muted);margin-top:4px}
+.header-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+nav{display:flex;gap:7px;overflow-x:auto;padding:5px 0 15px}
+nav button{white-space:nowrap;background:#191638;color:var(--muted);border:1px solid var(--line);font-size:12px}
+nav button.active{background:linear-gradient(135deg,#8875ff,#5946cb);color:white}
 .page{display:none}.page.active{display:block}
-.panel,.stat,.card{background:linear-gradient(145deg,#1b183b,#15132f);border:1px solid var(--line);border-radius:var(--radius);padding:17px;margin-bottom:14px;box-shadow:0 12px 35px #0002}
-.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-h2{font-size:18px;margin:0}h3{font-size:14px;margin:0 0 10px}
-.muted{color:var(--muted);font-size:12px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
-.stat-label{color:var(--muted);font-size:12px}.stat-value{font-size:23px;font-weight:750;margin-top:9px;overflow-wrap:anywhere}
+.panel,.stat{background:linear-gradient(145deg,#1b183b,#15132f);border:1px solid var(--line);border-radius:var(--radius);padding:17px;margin-bottom:14px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.stat-label{font-size:12px;color:var(--muted)}
+.stat-value{font-size:22px;font-weight:750;margin-top:9px;overflow-wrap:anywhere}
 .green{color:var(--green)}.red{color:var(--red)}.yellow{color:var(--yellow)}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .field{display:flex;flex-direction:column;gap:6px}.field label{font-size:12px;color:var(--muted)}
-.field.full{grid-column:1/-1}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.full{grid-column:1/-1}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+h2{font-size:18px;margin:0}h3{font-size:14px;margin:0 0 10px}
+.muted{font-size:12px;color:var(--muted)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:620px;font-size:13px}
-th,td{text-align:left;padding:12px 9px;border-bottom:1px solid #302b51}
-th{color:var(--muted);font-weight:600;font-size:11px}
+table{width:100%;border-collapse:collapse;min-width:700px;font-size:12px}
+th,td{text-align:left;padding:12px 9px;border-bottom:1px solid #302b51;vertical-align:middle}
+th{font-size:10px;color:var(--muted);font-weight:650;white-space:nowrap}
 td{overflow-wrap:anywhere}
-.pill{display:inline-block;padding:5px 8px;border-radius:20px;font-size:11px;background:#30295e;color:#dcd5ff}
-.empty{text-align:center;color:var(--muted);padding:28px 10px;font-size:13px}
+.pill{display:inline-block;padding:5px 8px;border-radius:20px;font-size:10px;background:#30295e;color:#e0d9ff}
 .item-list{display:flex;flex-direction:column;gap:9px}
-.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;background:#100e29;border:1px solid #302b51;border-radius:13px}
-.item-info{min-width:0}.item-title{font-size:13px;font-weight:650}.item-sub{font-size:11px;color:var(--muted);margin-top:4px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;background:#100e29;border:1px solid #302b51;border-radius:12px}
+.item-info{min-width:0}.item-title{font-size:13px;font-weight:650}
+.item-sub{font-size:11px;color:var(--muted);margin-top:4px}
 .item-actions{display:flex;gap:6px;flex-wrap:wrap}
-.progress{height:7px;background:#353052;border-radius:20px;overflow:hidden;margin-top:9px}
-.progress span{display:block;height:100%;background:linear-gradient(90deg,#8e7aff,#4ad6b1);border-radius:20px}
+.empty{text-align:center;color:var(--muted);padding:25px 10px}
 .filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:13px}
-.notice{padding:12px;border-radius:12px;background:#27234d;color:#d8d2ff;font-size:12px;line-height:1.6;margin-bottom:14px}
-footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+.notice{padding:12px;border-radius:12px;background:#27234d;color:#ded8ff;font-size:12px;line-height:1.6;margin-bottom:14px}
+.progress{height:7px;background:#353052;border-radius:20px;overflow:hidden;margin-top:9px}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,#8e7aff,#4ad6b1)}
 .hidden{display:none!important}
+.statement-title{font-size:13px;font-weight:bold}
+#undoBtn,#redoBtn{background:#29244f;border:1px solid #51458b;color:#e8e2ff}
+#txTable tr:hover{background:#27214d55}
+.balance-cell{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:bold}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 @media(max-width:760px){
- .app{padding:12px}.stats{grid-template-columns:repeat(2,1fr)}
+ .app{padding:12px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
  .grid2{grid-template-columns:1fr}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}
- header{align-items:flex-start}.header-actions{flex-direction:column;align-items:stretch}
+ header{align-items:flex-start}.header-actions{max-width:190px;justify-content:flex-end}
  .stat-value{font-size:19px}
 }
-@media(max-width:420px){
- .form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}
- .header-actions select{max-width:115px}
+@media(max-width:430px){
+ .form-grid{grid-template-columns:1fr}.full{grid-column:auto}
  .item{align-items:flex-start;flex-direction:column}
 }
 </style>
@@ -87,6 +89,8 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
   <div><h1>Vault Finance</h1><div class="subtitle" id="subtitle">Your personal finance manager</div></div>
  </div>
  <div class="header-actions">
+  <button class="small" id="undoBtn" onclick="undoChange()" disabled>↶ Undo</button>
+  <button class="small" id="redoBtn" onclick="redoChange()" disabled>↷ Redo</button>
   <select id="language" onchange="setLanguage(this.value)" style="width:auto">
    <option value="en">English</option><option value="bn">বাংলা</option>
    <option value="hi">हिन्दी</option><option value="ur">اردو</option>
@@ -110,7 +114,6 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
  <button data-page="settings">Settings</button>
 </nav>
 
-<!-- DASHBOARD -->
 <section id="dashboard" class="page active">
  <div class="section-head"><div><h2>Financial Overview</h2><div class="muted">Your money at a glance</div></div><span class="pill" id="todayLabel"></span></div>
  <div class="stats">
@@ -120,23 +123,24 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
   <div class="stat"><div class="stat-label">Net Savings</div><div class="stat-value yellow" id="netSavings">0</div></div>
  </div>
  <div class="grid2">
-  <div class="panel"><h3>Recent Transactions</h3><div class="muted" style="margin-bottom:12px">Latest entries, newest first</div><div id="recentList" class="item-list"></div><div class="actions"><button class="secondary small" onclick="showPage('transactions')">View all transactions</button><button class="secondary small" onclick="clearRecentDisplay()">Clear recent view</button></div></div>
+  <div class="panel"><h3>Recent Transactions</h3><div class="muted">Latest entries, newest first</div><div id="recentList" class="item-list" style="margin-top:12px"></div>
+   <div class="actions"><button class="secondary small" onclick="showPage('transactions')">View History</button><button class="secondary small" onclick="clearRecentDisplay()">Clear Recent View</button></div>
+  </div>
   <div class="panel"><h3>Wallet Overview</h3><div id="walletOverview" class="item-list"></div></div>
  </div>
  <div class="panel"><h3>Monthly Summary</h3><div id="monthlySummary"></div></div>
 </section>
 
-<!-- TRANSACTIONS -->
 <section id="transactions" class="page">
  <div class="section-head"><h2>Transactions</h2><button onclick="openTxForm()">＋ Add Entry</button></div>
  <div class="panel">
   <h3 id="txFormTitle">Add Transaction</h3>
   <form id="txForm" class="form-grid">
    <input type="hidden" id="txId">
-   <div class="field"><label>Type</label><select id="txType"><option value="income">Income</option><option value="expense">Expense</option><option value="transfer">Wallet Transfer</option></select></div>
+   <div class="field"><label>Transaction Type</label><select id="txType"><option value="income">Income</option><option value="expense">Expense</option><option value="transfer">Wallet Transfer</option></select></div>
    <div class="field"><label>Date</label><input type="date" id="txDate" required></div>
    <div class="field"><label>Amount</label><input type="number" id="txAmount" min="0.01" step="0.01" required placeholder="0.00"></div>
-   <div class="field"><label>Category</label><input id="txCategory" placeholder="Salary, Food, Shopping..." required></div>
+   <div class="field"><label>Description / Category</label><input id="txCategory" required placeholder="Salary, Food, Shopping..."></div>
    <div class="field"><label>Wallet</label><select id="txWallet"></select></div>
    <div class="field hidden" id="toWalletField"><label>Transfer To</label><select id="txToWallet"></select></div>
    <div class="field full"><label>Note</label><textarea id="txNote" rows="2" placeholder="Optional note"></textarea></div>
@@ -144,98 +148,89 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
   </form>
  </div>
  <div class="panel">
-  <div class="section-head"><h3>Transaction History</h3><button class="secondary small" onclick="exportCSV()">Export CSV for Excel</button></div>
+  <div class="section-head"><div><h3>Account Statement / History</h3><div class="muted">Ledger view with debit, credit and running balance</div></div><button class="secondary small" onclick="exportCSV()">Export CSV</button></div>
   <div class="filters">
-   <input type="date" id="txFrom" aria-label="From date" onchange="renderTransactions()">
-   <input type="date" id="txTo" aria-label="To date" onchange="renderTransactions()">
-   <select id="txFilterType" onchange="renderTransactions()"><option value="">All types</option><option value="income">Income</option><option value="expense">Expense</option><option value="transfer">Transfer</option></select>
-   <input id="txSearch" placeholder="Search..." oninput="renderTransactions()">
+   <input type="date" id="txFrom" onchange="renderTransactions()" aria-label="From date">
+   <input type="date" id="txTo" onchange="renderTransactions()" aria-label="To date">
+   <select id="txFilterType" onchange="renderTransactions()"><option value="">All Types</option><option value="income">Income</option><option value="expense">Expense</option><option value="transfer">Transfer</option></select>
+   <select id="txWalletFilter" onchange="renderTransactions()"><option value="">All Wallets</option></select>
   </div>
-  <div class="muted" id="txCount"></div>
-  <div class="table-wrap"><table><thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Amount</th><th>Wallet</th><th>Note</th><th>Action</th></tr></thead><tbody id="txTable"></tbody></table></div>
+  <div class="filters">
+   <input id="txSearch" placeholder="Search description / note" oninput="renderTransactions()">
+   <div class="muted" id="txCount" style="align-self:center"></div>
+  </div>
+  <div class="table-wrap"><table>
+   <thead><tr><th>Date</th><th>Description</th><th>Debit</th><th>Credit</th><th>Running Balance</th><th>Action</th></tr></thead>
+   <tbody id="txTable"></tbody>
+  </table></div>
+  <div class="muted" style="margin-top:10px">Statement is displayed newest first. Running balance is calculated chronologically using the selected wallet or all wallets.</div>
  </div>
 </section>
 
-<!-- WALLETS -->
 <section id="wallets" class="page">
  <div class="section-head"><h2>My Wallets</h2></div>
- <div class="panel">
-  <form id="walletForm" class="form-grid">
-   <input type="hidden" id="walletId">
-   <div class="field"><label>Wallet Name</label><input id="walletName" required placeholder="Cash, Bank, Savings..."></div>
-   <div class="field"><label>Opening Balance</label><input id="walletOpening" type="number" step="0.01" value="0"></div>
-   <div class="field full"><button type="submit">Save Wallet</button></div>
-  </form>
- </div>
+ <div class="panel"><form id="walletForm" class="form-grid">
+  <input type="hidden" id="walletId">
+  <div class="field"><label>Wallet Name</label><input id="walletName" required placeholder="Cash, Bank, Savings..."></div>
+  <div class="field"><label>Opening Balance</label><input id="walletOpening" type="number" step="0.01" value="0"></div>
+  <div class="field full"><button type="submit">Save Wallet</button></div>
+ </form></div>
  <div id="walletList" class="item-list"></div>
 </section>
 
-<!-- BUDGETS -->
 <section id="budgets" class="page">
  <div class="section-head"><h2>Monthly Budgets</h2></div>
- <div class="panel">
-  <form id="budgetForm" class="form-grid">
-   <input type="hidden" id="budgetId">
-   <div class="field"><label>Category</label><input id="budgetCategory" required placeholder="Food, Transport..."></div>
-   <div class="field"><label>Monthly Limit</label><input id="budgetAmount" type="number" min="0.01" step="0.01" required></div>
-   <div class="field"><label>Month</label><input id="budgetMonth" type="month" required></div>
-   <div class="field full"><button type="submit">Save Budget</button></div>
-  </form>
- </div>
+ <div class="panel"><form id="budgetForm" class="form-grid">
+  <input type="hidden" id="budgetId">
+  <div class="field"><label>Category</label><input id="budgetCategory" required placeholder="Food, Transport..."></div>
+  <div class="field"><label>Monthly Limit</label><input id="budgetAmount" type="number" min="0.01" step="0.01" required></div>
+  <div class="field"><label>Month</label><input id="budgetMonth" type="month" required></div>
+  <div class="field full"><button type="submit">Save Budget</button></div>
+ </form></div>
  <div id="budgetList" class="item-list"></div>
 </section>
 
-<!-- SAVINGS -->
 <section id="goals" class="page">
  <div class="section-head"><h2>Savings Goals</h2></div>
- <div class="panel">
-  <form id="goalForm" class="form-grid">
-   <input type="hidden" id="goalId">
-   <div class="field"><label>Goal Name</label><input id="goalName" required placeholder="Emergency Fund..."></div>
-   <div class="field"><label>Target Amount</label><input id="goalTarget" type="number" min="0.01" step="0.01" required></div>
-   <div class="field"><label>Saved Amount</label><input id="goalSaved" type="number" min="0" step="0.01" value="0"></div>
-   <div class="field"><label>Target Date</label><input id="goalDate" type="date"></div>
-   <div class="field full"><button type="submit">Save Goal</button></div>
-  </form>
- </div>
+ <div class="panel"><form id="goalForm" class="form-grid">
+  <input type="hidden" id="goalId">
+  <div class="field"><label>Goal Name</label><input id="goalName" required placeholder="Emergency Fund..."></div>
+  <div class="field"><label>Target Amount</label><input id="goalTarget" type="number" min="0.01" step="0.01" required></div>
+  <div class="field"><label>Saved Amount</label><input id="goalSaved" type="number" min="0" step="0.01" value="0"></div>
+  <div class="field"><label>Target Date</label><input id="goalDate" type="date"></div>
+  <div class="field full"><button type="submit">Save Goal</button></div>
+ </form></div>
  <div id="goalList" class="item-list"></div>
 </section>
 
-<!-- ASSETS -->
 <section id="assets" class="page">
  <div class="section-head"><h2>Assets & Investments</h2></div>
- <div class="panel">
-  <form id="assetForm" class="form-grid">
-   <input type="hidden" id="assetId">
-   <div class="field"><label>Asset Name</label><input id="assetName" required placeholder="Gold, Shares, Property..."></div>
-   <div class="field"><label>Asset Type</label><input id="assetType" placeholder="Investment, Property..."></div>
-   <div class="field"><label>Current Value</label><input id="assetValue" type="number" min="0" step="0.01" required></div>
-   <div class="field"><label>Purchase Date</label><input id="assetDate" type="date"></div>
-   <div class="field full"><label>Note</label><input id="assetNote"></div>
-   <div class="field full"><button type="submit">Save Asset</button></div>
-  </form>
- </div>
+ <div class="panel"><form id="assetForm" class="form-grid">
+  <input type="hidden" id="assetId">
+  <div class="field"><label>Asset Name</label><input id="assetName" required placeholder="Gold, Shares, Property..."></div>
+  <div class="field"><label>Asset Type</label><input id="assetType" placeholder="Investment, Property..."></div>
+  <div class="field"><label>Current Value</label><input id="assetValue" type="number" min="0" step="0.01" required></div>
+  <div class="field"><label>Purchase Date</label><input id="assetDate" type="date"></div>
+  <div class="field full"><label>Note</label><input id="assetNote"></div>
+  <div class="field full"><button type="submit">Save Asset</button></div>
+ </form></div>
  <div id="assetList" class="item-list"></div>
 </section>
 
-<!-- LOANS -->
 <section id="loans" class="page">
  <div class="section-head"><h2>Loans & Debts</h2></div>
- <div class="panel">
-  <form id="loanForm" class="form-grid">
-   <input type="hidden" id="loanId">
-   <div class="field"><label>Person / Institution</label><input id="loanName" required placeholder="Bank, Person..."></div>
-   <div class="field"><label>Type</label><select id="loanType"><option value="borrowed">I Borrowed</option><option value="lent">I Lent</option></select></div>
-   <div class="field"><label>Total Amount</label><input id="loanAmount" type="number" min="0.01" step="0.01" required></div>
-   <div class="field"><label>Remaining Amount</label><input id="loanRemaining" type="number" min="0" step="0.01" required></div>
-   <div class="field full"><label>Note</label><input id="loanNote"></div>
-   <div class="field full"><button type="submit">Save Loan / Debt</button></div>
-  </form>
- </div>
+ <div class="panel"><form id="loanForm" class="form-grid">
+  <input type="hidden" id="loanId">
+  <div class="field"><label>Person / Institution</label><input id="loanName" required placeholder="Bank, Person..."></div>
+  <div class="field"><label>Type</label><select id="loanType"><option value="borrowed">I Borrowed</option><option value="lent">I Lent</option></select></div>
+  <div class="field"><label>Total Amount</label><input id="loanAmount" type="number" min="0.01" step="0.01" required></div>
+  <div class="field"><label>Remaining Amount</label><input id="loanRemaining" type="number" min="0" step="0.01" required></div>
+  <div class="field full"><label>Note</label><input id="loanNote"></div>
+  <div class="field full"><button type="submit">Save Loan / Debt</button></div>
+ </form></div>
  <div id="loanList" class="item-list"></div>
 </section>
 
-<!-- REPORTS -->
 <section id="reports" class="page">
  <div class="section-head"><h2>Date-wise Financial Reports</h2><button onclick="exportCSV()">Export CSV for Excel</button></div>
  <div class="panel">
@@ -253,55 +248,29 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
    <div class="stat"><div class="stat-label">Net</div><div class="stat-value yellow" id="reportNet">0</div></div>
    <div class="stat"><div class="stat-label">Entries</div><div class="stat-value" id="reportCount">0</div></div>
   </div>
-  <div class="section-head"><h3>Daily Breakdown</h3><span class="muted">Grouped by date</span></div>
+  <h3>Daily Breakdown</h3>
   <div class="table-wrap"><table><thead><tr><th>Date</th><th>Income</th><th>Expense</th><th>Net</th><th>Entries</th></tr></thead><tbody id="dailyReport"></tbody></table></div>
-  <div class="section-head" style="margin-top:22px"><h3>Selected Transactions</h3></div>
+  <h3 style="margin-top:22px">Selected Transactions</h3>
   <div class="table-wrap"><table><thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Amount</th><th>Wallet</th><th>Note</th></tr></thead><tbody id="reportTable"></tbody></table></div>
  </div>
- <div class="notice">CSV files are UTF-8 compatible and can be opened in Microsoft Excel or imported into Google Sheets. The export follows your selected date range and filters when exported from Reports.</div>
+ <div class="notice">CSV is UTF-8 compatible and can be opened in Microsoft Excel or imported into Google Sheets. Reports export using the selected date range and type filter.</div>
 </section>
 
-<!-- RECYCLE BIN -->
 <section id="trash" class="page">
  <div class="section-head"><h2>Recycle Bin</h2><button class="danger small" onclick="emptyTrash()">Empty Recycle Bin</button></div>
- <div class="notice">Deleted transactions stay here until you restore them or permanently delete them.</div>
+ <div class="notice">Deleted transactions stay here until restored or permanently deleted. Undo and Redo also support these actions during the current session.</div>
  <div id="trashList" class="item-list"></div>
 </section>
 
-<!-- SETTINGS -->
 <section id="settings" class="page">
  <div class="section-head"><h2>Settings & Backup</h2></div>
- <div class="panel">
-  <h3>Financial Notes</h3>
-  <textarea id="notes" rows="5" placeholder="Write your financial notes here..."></textarea>
-  <div class="actions"><button onclick="saveNotes()">Save Notes</button></div>
+ <div class="panel"><h3>Financial Notes</h3><textarea id="notes" rows="5" placeholder="Write your financial notes here..."></textarea><div class="actions"><button onclick="saveNotes()">Save Notes</button></div></div>
+ <div class="panel"><h3>Backup & Restore</h3><p class="muted">Download a JSON backup to protect your financial records. Restore a backup to replace current app data.</p>
+  <div class="actions"><button onclick="backupJSON()">Backup JSON</button><button class="secondary" onclick="$('restoreFile').click()">Restore Backup</button><input type="file" id="restoreFile" accept=".json,application/json" class="hidden" onchange="restoreJSON(event)"></div>
  </div>
- <div class="panel">
-  <h3>Backup & Restore</h3>
-  <p class="muted">Download a JSON backup to protect your financial records. Restore a backup if you change browser or device.</p>
-  <div class="actions">
-   <button onclick="backupJSON()">Backup JSON</button>
-   <button class="secondary" onclick="document.getElementById('restoreFile').click()">Restore Backup</button>
-   <input type="file" id="restoreFile" accept=".json,application/json" class="hidden" onchange="restoreJSON(event)">
-  </div>
- </div>
- <div class="panel">
-  <h3>Data Storage & Privacy</h3>
-  <p class="muted">Your information is stored locally in this browser on this device. It is not synced to a central server. Clearing browser data, uninstalling the browser, or resetting the device may remove your records. Make regular backups.</p>
-  <div class="actions"><button class="secondary" onclick="requestPersistence()">Request Persistent Storage</button></div>
-  <div class="muted" id="storageStatus"></div>
- </div>
- <div class="panel">
-  <h3>Security PIN</h3>
-  <div class="field"><label>Set or change PIN (4–12 digits)</label><input type="password" id="newPin" inputmode="numeric" maxlength="12" placeholder="Enter new PIN"></div>
-  <div class="actions"><button onclick="savePin()">Save PIN</button><button class="secondary" onclick="removePin()">Remove PIN</button></div>
-  <p class="muted">PIN is a basic privacy lock, not encryption. It does not protect your data if someone can access browser storage.</p>
- </div>
- <div class="panel">
-  <h3>Danger Zone</h3>
-  <p class="muted">This action permanently deletes all app data from this browser. Download a backup first.</p>
-  <button class="danger" onclick="resetAllData()">Delete All App Data</button>
- </div>
+ <div class="panel"><h3>Data Storage & Privacy</h3><p class="muted">Your data is stored locally in this browser on this device. It is not synced to a central server. Clearing browser data, uninstalling the browser, or resetting the device may remove your records. Keep regular backups.</p><div class="actions"><button class="secondary" onclick="requestPersistence()">Request Persistent Storage</button></div><div class="muted" id="storageStatus"></div></div>
+ <div class="panel"><h3>Security PIN</h3><div class="field"><label>Set or change PIN (4–12 digits)</label><input type="password" id="newPin" inputmode="numeric" maxlength="12" placeholder="Enter new PIN"></div><div class="actions"><button onclick="savePin()">Save PIN</button><button class="secondary" onclick="removePin()">Remove PIN</button></div><p class="muted">PIN is a basic privacy lock, not encryption.</p></div>
+ <div class="panel"><h3>Danger Zone</h3><p class="muted">Permanently deletes all app data from this browser. Download a backup first.</p><button class="danger" onclick="resetAllData()">Delete All App Data</button></div>
 </section>
 
 <footer>Vault Finance · Personal Finance Manager</footer>
@@ -313,7 +282,8 @@ const STORAGE_KEY="vault-finance-data";
 const $=id=>document.getElementById(id);
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const localDate=()=>{
- const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+ const d=new Date();
+ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 };
 const monthNow=()=>localDate().slice(0,7);
 const defaultState=()=>({
@@ -322,6 +292,8 @@ const defaultState=()=>({
  settings:{currency:"AED",language:"en",notes:"",pin:"",recentHidden:[]}
 });
 let state=defaultState();
+let undoStack=[],redoStack=[];
+const MAX_HISTORY=50;
 
 function loadState(){
  try{
@@ -334,24 +306,60 @@ function loadState(){
   ["transactions","wallets","budgets","goals","assets","loans","trash"].forEach(k=>{
    if(!Array.isArray(state[k]))state[k]=[];
   });
-  // Ensure older records have stable IDs and dates.
   state.transactions.forEach(t=>{if(!t.id)t.id=uid();if(!t.date)t.date=localDate();});
   state.wallets.forEach(w=>{if(!w.id)w.id=uid();});
- }catch(e){console.error("Could not load saved data",e);}
+ }catch(e){console.error("Load error",e);}
 }
 function saveState(){
  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}
- catch(e){alert("Could not save data. Your browser storage may be full. Please create a backup.");}
-}
-function money(n){
- const amount=Number(n)||0;
- return new Intl.NumberFormat(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}).format(amount)+" "+state.settings.currency;
+ catch(e){alert("Unable to save. Browser storage may be full. Please make a backup.");}
 }
 function esc(v){
  return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
-function walletName(id){
- return state.wallets.find(w=>w.id===id)?.name||"Deleted wallet";
+function money(n){
+ return new Intl.NumberFormat(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(n)||0)+" "+state.settings.currency;
+}
+function walletName(id){return state.wallets.find(w=>w.id===id)?.name||"Deleted wallet";}
+function captureTxState(){
+ return {
+  transactions:JSON.parse(JSON.stringify(state.transactions)),
+  trash:JSON.parse(JSON.stringify(state.trash))
+ };
+}
+function beginTxChange(){
+ undoStack.push(captureTxState());
+ if(undoStack.length>MAX_HISTORY)undoStack.shift();
+ redoStack=[];
+ updateUndoRedoButtons();
+}
+function updateUndoRedoButtons(){
+ $("undoBtn").disabled=!undoStack.length;
+ $("redoBtn").disabled=!redoStack.length;
+}
+function undoChange(){
+ if(!undoStack.length)return;
+ redoStack.push(captureTxState());
+ const previous=undoStack.pop();
+ state.transactions=previous.transactions;
+ state.trash=previous.trash;
+ saveState();renderAll();updateUndoRedoButtons();
+}
+function redoChange(){
+ if(!redoStack.length)return;
+ undoStack.push(captureTxState());
+ const next=redoStack.pop();
+ state.transactions=next.transactions;
+ state.trash=next.trash;
+ saveState();renderAll();updateUndoRedoButtons();
+}
+function totals(list=state.transactions){
+ let income=0,expense=0;
+ list.forEach(t=>{
+  if(t.type==="income")income+=Number(t.amount)||0;
+  if(t.type==="expense")expense+=Number(t.amount)||0;
+ });
+ return {income,expense,net:income-expense};
 }
 function walletBalance(id){
  const w=state.wallets.find(x=>x.id===id);if(!w)return 0;
@@ -367,19 +375,10 @@ function walletBalance(id){
  });
  return b;
 }
-function totals(list=state.transactions){
- let income=0,expense=0;
- list.forEach(t=>{
-  if(t.type==="income")income+=Number(t.amount)||0;
-  if(t.type==="expense")expense+=Number(t.amount)||0;
- });
- return {income,expense,net:income-expense};
-}
 function showPage(id){
  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));
  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
- renderAll();
- window.scrollTo({top:0,behavior:"smooth"});
+ renderAll();window.scrollTo({top:0,behavior:"smooth"});
 }
 $("nav").addEventListener("click",e=>{
  const b=e.target.closest("button[data-page]");if(b)showPage(b.dataset.page);
@@ -393,52 +392,41 @@ function updateWalletSelects(){
  const options=state.wallets.map(w=>`<option value="${esc(w.id)}">${esc(w.name)}</option>`).join("");
  $("txWallet").innerHTML=options||'<option value="">Create a wallet first</option>';
  $("txToWallet").innerHTML=options||'<option value="">Create a wallet first</option>';
+ const filter=$("txWalletFilter"),old=filter.value;
+ filter.innerHTML='<option value="">All Wallets</option>'+options;
+ filter.value=old;
 }
 function renderDashboard(){
- const t=totals(),balance=state.wallets.reduce((s,w)=>s+walletBalance(w.id),0);
+ const t=totals();
+ const balance=state.wallets.reduce((s,w)=>s+walletBalance(w.id),0);
  $("totalBalance").textContent=money(balance);
  $("totalIncome").textContent=money(t.income);
  $("totalExpense").textContent=money(t.expense);
  $("netSavings").textContent=money(t.net);
  const recent=state.transactions.filter(x=>!(state.settings.recentHidden||[]).includes(x.id))
-  .slice().sort((a,b)=>(b.date||"").localeCompare(a.date||"")||(b.createdAt||0)-(a.createdAt||0)).slice(0,5);
- $("recentList").innerHTML=recent.length?recent.map(t=>`
-  <div class="item"><div class="item-info"><div class="item-title">${esc(t.category||t.type)} · ${esc(t.date)}</div>
-  <div class="item-sub">${esc(walletName(t.walletId))} · ${esc(t.note||"No note")}</div></div>
-  <div class="${t.type==="income"?"green":t.type==="expense"?"red":""}">${t.type==="expense"?"−":t.type==="income"?"+":""}${money(t.amount)}
-  <div class="item-actions"><button class="danger small" onclick="deleteTx('${t.id}')">Delete</button></div></div></div>`).join(""):'<div class="empty">No recent transactions</div>';
+ .slice().sort((a,b)=>(b.date||"").localeCompare(a.date||"")||(b.createdAt||0)-(a.createdAt||0)).slice(0,5);
+ $("recentList").innerHTML=recent.map(t=>`
+ <div class="item"><div class="item-info"><div class="item-title">${esc(t.category)} · ${esc(t.date)}</div><div class="item-sub">${esc(t.type)} · ${esc(walletName(t.walletId))}</div></div>
+ <div><strong class="${t.type==="income"?"green":t.type==="expense"?"red":""}">${t.type==="expense"?"−":t.type==="income"?"+":""}${money(t.amount)}</strong><div class="item-actions"><button class="danger small" onclick="deleteTx('${t.id}')">Delete</button></div></div></div>`).join("")||'<div class="empty">No recent transactions</div>';
  $("walletOverview").innerHTML=state.wallets.map(w=>`<div class="item"><div class="item-info"><div class="item-title">${esc(w.name)}</div><div class="item-sub">Opening: ${money(w.opening)}</div></div><strong>${money(walletBalance(w.id))}</strong></div>`).join("")||'<div class="empty">No wallets</div>';
- const m=state.transactions.filter(x=>(x.date||"").startsWith(monthNow()));
- const mt=totals(m);
+ const mt=totals(state.transactions.filter(x=>(x.date||"").startsWith(monthNow())));
  $("monthlySummary").innerHTML=`<div class="grid2"><div><div class="muted">This month income</div><h2 class="green">${money(mt.income)}</h2></div><div><div class="muted">This month expense</div><h2 class="red">${money(mt.expense)}</h2></div></div>`;
 }
-function openTxForm(){
- resetTxForm();$("txFormTitle").textContent="Add Transaction";
- document.querySelector("#txForm").scrollIntoView({behavior:"smooth"});
-}
+function openTxForm(){resetTxForm();$("txFormTitle").textContent="Add Transaction";$("txForm").scrollIntoView({behavior:"smooth"});}
 function resetTxForm(){
- $("txForm").reset();$("txId").value="";$("txDate").value=localDate();
- $("txType").value="income";toggleTransfer();
+ $("txForm").reset();$("txId").value="";$("txDate").value=localDate();$("txType").value="income";toggleTransfer();
 }
-function toggleTransfer(){
- const transfer=$("txType").value==="transfer";
- $("toWalletField").classList.toggle("hidden",!transfer);
-}
+function toggleTransfer(){$("toWalletField").classList.toggle("hidden",$("txType").value!=="transfer");}
 $("txType").addEventListener("change",toggleTransfer);
 $("txForm").addEventListener("submit",e=>{
  e.preventDefault();
- const id=$("txId").value;
- const type=$("txType").value,amount=Number($("txAmount").value);
+ const id=$("txId").value,type=$("txType").value,amount=Number($("txAmount").value);
  const walletId=$("txWallet").value,toWalletId=$("txToWallet").value;
- if(!walletId||!Number.isFinite(amount)||amount<=0){alert("Please enter a valid amount and wallet.");return;}
- if(type==="transfer"&&(!toWalletId||walletId===toWalletId)){alert("Choose two different wallets.");return;}
+ if(!walletId||!Number.isFinite(amount)||amount<=0){alert("Enter a valid amount and wallet.");return;}
+ if(type==="transfer"&&(!toWalletId||walletId===toWalletId)){alert("Select two different wallets.");return;}
  const old=state.transactions.find(t=>t.id===id);
- const tx={
-  id:id||uid(),type,date:$("txDate").value,amount,
-  category:$("txCategory").value.trim()||(type==="transfer"?"Transfer":type),
-  walletId,toWalletId:type==="transfer"?toWalletId:"",
-  note:$("txNote").value.trim(),createdAt:old?.createdAt||Date.now()
- };
+ const tx={id:id||uid(),type,date:$("txDate").value,amount,category:$("txCategory").value.trim()||(type==="transfer"?"Transfer":type),walletId,toWalletId:type==="transfer"?toWalletId:"",note:$("txNote").value.trim(),createdAt:old?.createdAt||Date.now()};
+ beginTxChange();
  if(id){const i=state.transactions.findIndex(t=>t.id===id);if(i>=0)state.transactions[i]=tx;}
  else state.transactions.push(tx);
  saveState();resetTxForm();renderAll();alert("Transaction saved.");
@@ -449,59 +437,90 @@ function editTx(id){
  $("txAmount").value=t.amount;$("txCategory").value=t.category;
  $("txWallet").value=t.walletId;$("txToWallet").value=t.toWalletId||"";
  $("txNote").value=t.note||"";$("txFormTitle").textContent="Edit Transaction";
- toggleTransfer();showPage("transactions");
- $("txForm").scrollIntoView({behavior:"smooth"});
+ toggleTransfer();showPage("transactions");$("txForm").scrollIntoView({behavior:"smooth"});
 }
 function deleteTx(id){
  const t=state.transactions.find(x=>x.id===id);if(!t)return;
  if(!confirm("Move this transaction to Recycle Bin?"))return;
+ beginTxChange();
  state.transactions=state.transactions.filter(x=>x.id!==id);
  state.trash.push({...t,deletedAt:Date.now()});
  state.settings.recentHidden=(state.settings.recentHidden||[]).filter(x=>x!==id);
  saveState();renderAll();
 }
 function clearRecentDisplay(){
- if(!confirm("Clear the Recent Transactions display only? Your transaction records will NOT be deleted."))return;
- state.settings.recentHidden=state.transactions.map(t=>t.id);
- saveState();renderAll();
+ if(!confirm("Clear only the Recent Transactions display? Original transaction records will NOT be deleted."))return;
+ state.settings.recentHidden=state.transactions.map(t=>t.id);saveState();renderAll();
+}
+function statementBalances(){
+ const selected=$("txWalletFilter").value;
+ let balance=selected?Number(state.wallets.find(w=>w.id===selected)?.opening||0):state.wallets.reduce((s,w)=>s+Number(w.opening||0),0);
+ const ordered=state.transactions.slice().sort((a,b)=>(a.date||"").localeCompare(b.date||"")||(a.createdAt||0)-(b.createdAt||0));
+ const map={};
+ ordered.forEach(t=>{
+  const a=Number(t.amount)||0;
+  if(t.type==="income"){
+   if(!selected||t.walletId===selected)balance+=a;
+  }else if(t.type==="expense"){
+   if(!selected||t.walletId===selected)balance-=a;
+  }else if(t.type==="transfer"&&selected){
+   if(t.walletId===selected)balance-=a;
+   if(t.toWalletId===selected)balance+=a;
+  }
+  map[t.id]=balance;
+ });
+ return map;
 }
 function renderTransactions(){
- const from=$("txFrom").value,to=$("txTo").value,type=$("txFilterType").value,q=$("txSearch").value.toLowerCase();
- const list=state.transactions.filter(t=>
+ const from=$("txFrom").value,to=$("txTo").value,type=$("txFilterType").value;
+ const q=$("txSearch").value.toLowerCase(),selected=$("txWalletFilter").value;
+ const balances=statementBalances();
+ const all=state.transactions.filter(t=>
   (!from||t.date>=from)&&(!to||t.date<=to)&&(!type||t.type===type)&&
-  [t.category,t.note,walletName(t.walletId),t.type].join(" ").toLowerCase().includes(q)
- ).sort((a,b)=>(b.date||"").localeCompare(a.date||"")||(b.createdAt||0)-(a.createdAt||0));
- $("txCount").textContent=`${list.length} transaction(s)`;
- $("txTable").innerHTML=list.map(t=>`<tr>
-  <td>${esc(t.date)}</td><td><span class="pill">${esc(t.type)}</span></td>
-  <td>${esc(t.category)}</td><td>${money(t.amount)}</td>
-  <td>${esc(walletName(t.walletId))}${t.type==="transfer"?" → "+esc(walletName(t.toWalletId)):""}</td>
-  <td>${esc(t.note||"—")}</td>
-  <td><button class="secondary small" onclick="editTx('${t.id}')">Edit</button> <button class="danger small" onclick="deleteTx('${t.id}')">Delete</button></td>
- </tr>`).join("")||'<tr><td colspan="7" class="empty">No transactions found</td></tr>';
+  (!selected||t.walletId===selected||(t.type==="transfer"&&t.toWalletId===selected))&&
+  [t.category,t.note,walletName(t.walletId),t.type,walletName(t.toWalletId)].join(" ").toLowerCase().includes(q)
+ ).slice().sort((a,b)=>(b.date||"").localeCompare(a.date||"")||(b.createdAt||0)-(a.createdAt||0));
+ $("txCount").textContent=`${all.length} statement entry/entries`;
+ $("txTable").innerHTML=all.map(t=>{
+  let debit=0,credit=0,description=t.category||t.type;
+  if(t.type==="income"&&(!selected||t.walletId===selected))credit=Number(t.amount);
+  if(t.type==="expense"&&(!selected||t.walletId===selected))debit=Number(t.amount);
+  if(t.type==="transfer"){
+   description=`Transfer: ${walletName(t.walletId)} → ${walletName(t.toWalletId)}`;
+   if(selected){
+    if(t.walletId===selected)debit=Number(t.amount);
+    if(t.toWalletId===selected)credit=Number(t.amount);
+   }
+  }
+  return `<tr>
+   <td>${esc(t.date)}</td>
+   <td><div class="statement-title">${esc(description)}</div><div class="muted">${esc(t.note||"")}</div></td>
+   <td class="red">${debit?money(debit):"—"}</td>
+   <td class="green">${credit?money(credit):"—"}</td>
+   <td class="balance-cell">${money(balances[t.id]??0)}</td>
+   <td><div class="item-actions"><button class="secondary small" onclick="editTx('${t.id}')">Edit</button><button class="danger small" onclick="deleteTx('${t.id}')">Delete</button></div></td>
+  </tr>`;
+ }).join("")||'<tr><td colspan="6" class="empty">No statement entries found</td></tr>';
 }
 function renderWallets(){
- $("walletList").innerHTML=state.wallets.map(w=>`<div class="item"><div class="item-info"><div class="item-title">${esc(w.name)}</div><div class="item-sub">Opening balance: ${money(w.opening)}</div><strong>${money(walletBalance(w.id))}</strong></div>
- <div class="item-actions"><button class="secondary small" onclick="editWallet('${w.id}')">Edit</button><button class="danger small" onclick="deleteWallet('${w.id}')">Delete</button></div></div>`).join("")||'<div class="empty">No wallets</div>';
+ $("walletList").innerHTML=state.wallets.map(w=>`<div class="item"><div class="item-info"><div class="item-title">${esc(w.name)}</div><div class="item-sub">Opening: ${money(w.opening)}</div><strong>${money(walletBalance(w.id))}</strong></div><div class="item-actions"><button class="secondary small" onclick="editWallet('${w.id}')">Edit</button><button class="danger small" onclick="deleteWallet('${w.id}')">Delete</button></div></div>`).join("")||'<div class="empty">No wallets</div>';
 }
 $("walletForm").addEventListener("submit",e=>{
  e.preventDefault();const id=$("walletId").value;
  const item={id:id||uid(),name:$("walletName").value.trim(),opening:Number($("walletOpening").value)||0};
- if(id){const i=state.wallets.findIndex(w=>w.id===id);if(i>=0)state.wallets[i]=item;}
- else state.wallets.push(item);
+ if(id){const i=state.wallets.findIndex(w=>w.id===id);if(i>=0)state.wallets[i]=item;}else state.wallets.push(item);
  saveState();$("walletForm").reset();$("walletId").value="";renderAll();
 });
 function editWallet(id){const w=state.wallets.find(x=>x.id===id);if(!w)return;$("walletId").value=id;$("walletName").value=w.name;$("walletOpening").value=w.opening;}
 function deleteWallet(id){
- if(state.transactions.some(t=>t.walletId===id||t.toWalletId===id)){alert("This wallet is used by transactions. Move or delete those transactions first.");return;}
+ if(state.transactions.some(t=>t.walletId===id||t.toWalletId===id)){alert("This wallet is used by transactions. Delete or move those transactions first.");return;}
  if(state.wallets.length<=1){alert("Keep at least one wallet.");return;}
  if(!confirm("Delete this wallet?"))return;
  state.wallets=state.wallets.filter(w=>w.id!==id);saveState();renderAll();
 }
 function renderBudgets(){
- const list=state.budgets;
- $("budgetList").innerHTML=list.map(b=>{
-  const spent=state.transactions.filter(t=>t.type==="expense"&&t.category.toLowerCase()===b.category.toLowerCase()&&(t.date||"").startsWith(b.month)).reduce((s,t)=>s+Number(t.amount),0);
+ $("budgetList").innerHTML=state.budgets.map(b=>{
+  const spent=state.transactions.filter(t=>t.type==="expense"&&(t.category||"").toLowerCase()===b.category.toLowerCase()&&(t.date||"").startsWith(b.month)).reduce((s,t)=>s+Number(t.amount),0);
   const pct=Math.min(100,b.amount?spent/b.amount*100:0);
   return `<div class="item"><div class="item-info" style="width:100%"><div class="item-title">${esc(b.category)} · ${esc(b.month)}</div><div class="item-sub">${money(spent)} spent of ${money(b.amount)}</div><div class="progress"><span style="width:${pct}%"></span></div></div><div class="item-actions"><button class="secondary small" onclick="editRecord('budgets','${b.id}')">Edit</button><button class="danger small" onclick="deleteRecord('budgets','${b.id}')">Delete</button></div></div>`;
  }).join("")||'<div class="empty">No budgets added</div>';
@@ -513,7 +532,7 @@ $("budgetForm").addEventListener("submit",e=>{
 function renderGoals(){
  $("goalList").innerHTML=state.goals.map(g=>{
   const pct=Math.min(100,g.target?g.saved/g.target*100:0);
-  return `<div class="item"><div class="item-info" style="width:100%"><div class="item-title">${esc(g.name)}</div><div class="item-sub">${money(g.saved)} saved / ${money(g.target)} · ${g.date||"No target date"}</div><div class="progress"><span style="width:${pct}%"></span></div></div><div class="item-actions"><button class="secondary small" onclick="editRecord('goals','${g.id}')">Edit</button><button class="danger small" onclick="deleteRecord('goals','${g.id}')">Delete</button></div></div>`;
+  return `<div class="item"><div class="item-info" style="width:100%"><div class="item-title">${esc(g.name)}</div><div class="item-sub">${money(g.saved)} saved / ${money(g.target)} · ${esc(g.date||"No target date")}</div><div class="progress"><span style="width:${pct}%"></span></div></div><div class="item-actions"><button class="secondary small" onclick="editRecord('goals','${g.id}')">Edit</button><button class="danger small" onclick="deleteRecord('goals','${g.id}')">Delete</button></div></div>`;
  }).join("")||'<div class="empty">No savings goals</div>';
 }
 $("goalForm").addEventListener("submit",e=>{
@@ -535,20 +554,21 @@ $("loanForm").addEventListener("submit",e=>{
  $("loanForm").reset();renderAll();
 });
 function saveRecord(collection,data){
- const id=$(collection==="budgets"?"budgetId":collection==="goals"?"goalId":collection==="assets"?"assetId":"loanId").value;
+ const ids={budgets:"budgetId",goals:"goalId",assets:"assetId",loans:"loanId"};
+ const id=$(ids[collection]).value;
  if(id){const i=state[collection].findIndex(x=>x.id===id);if(i>=0)state[collection][i]={...data,id};}
  else state[collection].push({...data,id:uid()});
  saveState();
 }
 function editRecord(collection,id){
  const item=state[collection].find(x=>x.id===id);if(!item)return;
- const map={
+ const maps={
  budgets:{id:"budgetId",category:"budgetCategory",amount:"budgetAmount",month:"budgetMonth"},
  goals:{id:"goalId",name:"goalName",target:"goalTarget",saved:"goalSaved",date:"goalDate"},
  assets:{id:"assetId",name:"assetName",type:"assetType",value:"assetValue",date:"assetDate",note:"assetNote"},
  loans:{id:"loanId",name:"loanName",type:"loanType",amount:"loanAmount",remaining:"loanRemaining",note:"loanNote"}
  }[collection];
- Object.entries(map).forEach(([key,field])=>$(field).value=item[key]??"");
+ Object.entries(maps).forEach(([key,field])=>$(field).value=item[key]??"");
 }
 function deleteRecord(collection,id){
  if(!confirm("Permanently delete this item?"))return;
@@ -557,7 +577,7 @@ function deleteRecord(collection,id){
 function filteredReportTransactions(){
  const from=$("reportFrom").value,to=$("reportTo").value,type=$("reportType").value;
  return state.transactions.filter(t=>(!from||t.date>=from)&&(!to||t.date<=to)&&(!type||t.type===type))
- .sort((a,b)=>(a.date||"").localeCompare(b.date||"")||(a.createdAt||0)-(b.createdAt||0));
+ .slice().sort((a,b)=>(a.date||"").localeCompare(b.date||"")||(a.createdAt||0)-(b.createdAt||0));
 }
 function renderReports(){
  const list=filteredReportTransactions(),t=totals(list);
@@ -593,23 +613,23 @@ function renderTrash(){
 function restoreTx(id){
  const t=state.trash.find(x=>x.id===id);if(!t)return;
  if(state.transactions.some(x=>x.id===id)){alert("This transaction already exists.");return;}
+ beginTxChange();
  const restored={...t};delete restored.deletedAt;
  state.transactions.push(restored);state.trash=state.trash.filter(x=>x.id!==id);
  saveState();renderAll();
 }
 function deleteForever(id){
- if(!confirm("Permanently delete this transaction? This cannot be undone."))return;
- state.trash=state.trash.filter(x=>x.id!==id);saveState();renderAll();
+ if(!confirm("Permanently delete this transaction? This cannot be undone after the current session."))return;
+ beginTxChange();state.trash=state.trash.filter(x=>x.id!==id);saveState();renderAll();
 }
 function emptyTrash(){
  if(!state.trash.length){alert("Recycle Bin is already empty.");return;}
- if(!confirm("Permanently delete ALL items in Recycle Bin? This cannot be undone."))return;
- state.trash=[];saveState();renderAll();
+ if(!confirm("Permanently delete ALL items in Recycle Bin?"))return;
+ beginTxChange();state.trash=[];saveState();renderAll();
 }
 function saveNotes(){state.settings.notes=$("notes").value;saveState();alert("Notes saved.");}
 function backupJSON(){
- const data=JSON.stringify({...state,backupCreatedAt:new Date().toISOString()},null,2);
- downloadFile(data,"vault-finance-backup-"+localDate()+".json","application/json");
+ downloadFile(JSON.stringify({...state,backupCreatedAt:new Date().toISOString()},null,2),"vault-finance-backup-"+localDate()+".json","application/json");
 }
 function restoreJSON(event){
  const file=event.target.files?.[0];if(!file)return;
@@ -622,13 +642,12 @@ function restoreJSON(event){
    const next={...defaultState(),...incoming};
    next.settings={...defaultState().settings,...(incoming.settings||{})};
    ["transactions","wallets","budgets","goals","assets","loans","trash"].forEach(k=>{if(!Array.isArray(next[k]))next[k]=[];});
-   delete next.backupCreatedAt;state=next;saveState();renderAll();alert("Backup restored successfully.");
+   delete next.backupCreatedAt;state=next;undoStack=[];redoStack=[];saveState();renderAll();updateUndoRedoButtons();alert("Backup restored successfully.");
   }catch(e){alert("Invalid or unsupported backup file.");}
   finally{event.target.value="";}
  };
  reader.readAsText(file);
 }
-function changeCurrency(value){state.settings.currency=value;saveState();renderAll();}
 const translations={
  en:{subtitle:"Your personal finance manager"},
  bn:{subtitle:"আপনার ব্যক্তিগত অর্থ ব্যবস্থাপনা"},
@@ -638,22 +657,24 @@ const translations={
 function setLanguage(value){
  state.settings.language=value;saveState();
  $("subtitle").textContent=translations[value]?.subtitle||translations.en.subtitle;
- document.documentElement.lang=value;
- document.documentElement.dir=value==="ur"?"rtl":"ltr";
+ document.documentElement.lang=value;document.documentElement.dir=value==="ur"?"rtl":"ltr";
 }
+function changeCurrency(value){state.settings.currency=value;saveState();renderAll();}
 async function requestPersistence(){
- if(!navigator.storage?.persist){$("storageStatus").textContent="Persistent storage request is not supported by this browser.";return;}
+ if(!navigator.storage?.persist){$("storageStatus").textContent="Persistent storage is not supported by this browser.";return;}
  const granted=await navigator.storage.persist();
- $("storageStatus").textContent=granted?"Persistent storage granted by browser.":"Browser did not grant persistent storage. Please keep backups.";
+ $("storageStatus").textContent=granted?"Persistent storage granted.":"Browser did not grant persistent storage. Keep backups.";
+}
+async function hashPin(pin){
+ if(!window.crypto?.subtle)return "plain:"+pin;
+ const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(pin));
+ return Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,"0")).join("");
 }
 async function savePin(){
  const pin=$("newPin").value.trim();
  if(!/^\d{4,12}$/.test(pin)){alert("PIN must contain 4 to 12 digits.");return;}
- if(window.crypto?.subtle){
-  const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(pin));
-  state.settings.pin=Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,"0")).join("");
- }else{state.settings.pin=pin;}
- saveState();$("newPin").value="";alert("PIN saved. It is a basic lock, not encryption.");
+ state.settings.pin=await hashPin(pin);saveState();$("newPin").value="";
+ alert("PIN saved. It is a basic privacy lock, not encryption.");
 }
 function removePin(){
  if(!state.settings.pin){alert("No PIN is set.");return;}
@@ -661,9 +682,9 @@ function removePin(){
  state.settings.pin="";saveState();alert("PIN removed.");
 }
 function resetAllData(){
- if(!confirm("WARNING: This permanently deletes all Vault Finance data from this browser. Continue?"))return;
+ if(!confirm("This permanently deletes all Vault Finance data from this browser. Continue?"))return;
  if(!confirm("Are you absolutely sure? Download a JSON backup first."))return;
- localStorage.removeItem(STORAGE_KEY);state=defaultState();renderAll();alert("App data deleted.");
+ localStorage.removeItem(STORAGE_KEY);state=defaultState();undoStack=[];redoStack=[];renderAll();updateUndoRedoButtons();alert("App data deleted.");
 }
 function renderAll(){
  updateWalletSelects();renderDashboard();renderTransactions();renderWallets();
@@ -673,24 +694,9 @@ function renderAll(){
  $("language").value=state.settings.language||"en";
  $("subtitle").textContent=translations[state.settings.language]?.subtitle||translations.en.subtitle;
  document.documentElement.dir=state.settings.language==="ur"?"rtl":"ltr";
+ updateUndoRedoButtons();
 }
-loadState();
-setToday();
-if(state.settings.pin){
- // PIN is an optional privacy reminder. Browser-local storage is not encrypted.
- const entered=prompt("Enter your Vault Finance PIN to continue:");
- if(entered!==null&&entered!==""){
-  (async()=>{
-   let candidate=entered;
-   if(window.crypto?.subtle){
-    const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(candidate));
-    candidate=Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,"0")).join("");
-   }
-   if(candidate!==state.settings.pin){alert("Incorrect PIN. You can still access the app, but consider closing this page.");}
-  })();
- }
-}
-renderAll();
+loadState();setToday();renderAll();
 if(navigator.storage?.persisted){
  navigator.storage.persisted().then(ok=>$("storageStatus").textContent=ok?"Persistent storage is active.":"Persistent storage has not been granted.");
 }

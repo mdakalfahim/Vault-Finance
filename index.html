@@ -1,99 +1,861 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#081b20">
-<title>Vault — Expense & Savings Tracker</title>
+<title>Vault Finance — Expense & Savings Tracker</title>
+
 <style>
-:root{--bg:#071619;--panel:#10272a;--panel2:#153236;--line:#244448;--text:#e9f4ef;--muted:#9bb4ad;--green:#39d98a;--green2:#1da96b;--red:#ff7777;--gold:#e8c879}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#061316,#0b2023 55%,#071619);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
-.wrap{max-width:1120px;margin:auto;padding:28px 20px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#39d98a,#167b55);display:grid;place-items:center;color:#062017;font-weight:900;font-size:23px}.brand h1{font-size:21px;margin:0;letter-spacing:.2px}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}.top-actions{display:flex;gap:10px;align-items:center}select,input,button{font:inherit}select,.field input,.field select{background:#0b2023;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:10px 12px;outline:none}button{border:0;border-radius:10px;padding:11px 15px;background:var(--green);color:#062017;font-weight:750;cursor:pointer}button:hover{filter:brightness(1.06)}button.secondary{background:#19383a;color:var(--text);border:1px solid var(--line)}button.danger{background:#49292b;color:#ffdada}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{background:linear-gradient(160deg,#122b2e,#0e2427);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:0 12px 30px #00000014}.metric-label{color:var(--muted);font-size:13px}.metric{font-size:26px;font-weight:800;margin:8px 0 2px;letter-spacing:-.7px}.hint{font-size:12px;color:var(--muted)}.positive{color:var(--green)}.negative{color:var(--red)}.section{margin-top:22px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.section-head h2{font-size:17px;margin:0}.two{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:12px;color:var(--muted)}.field input,.field select{width:100%}.field.full{grid-column:1/-1}.form-actions{display:flex;gap:9px;grid-column:1/-1}.transactions{display:flex;flex-direction:column;gap:8px}.tx{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #244448}.tx:last-child{border-bottom:0}.tx-left{display:flex;align-items:center;gap:11px;min-width:0}.dot{width:37px;height:37px;display:grid;place-items:center;border-radius:12px;background:#1a3b3d}.tx-name{font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tx-sub{font-size:12px;color:var(--muted)}.amount{font-weight:750;white-space:nowrap}.empty{padding:25px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}.goal{margin-top:12px}.goal-row{display:flex;justify-content:space-between;gap:10px;font-size:13px}.bar{height:9px;border-radius:20px;background:#244448;overflow:hidden;margin-top:8px}.bar span{display:block;height:100%;background:linear-gradient(90deg,#1da96b,#53e69b);border-radius:20px}.goal-controls{display:flex;gap:8px;margin-top:10px}.goal-controls input{min-width:0;flex:1;background:#0b2023;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:9px}.footer{margin-top:25px;color:var(--muted);font-size:12px;text-align:center}.pill{font-size:11px;padding:4px 8px;border-radius:20px;background:#1b3d38;color:#8ce8b7}.small{font-size:12px;color:var(--muted)}
-@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.wrap{padding:19px 14px 40px}.metric{font-size:22px}.top{align-items:flex-start}.top-actions{flex-direction:column;align-items:stretch}.brand h1{font-size:18px}}
-@media(max-width:390px){.grid{gap:9px}.card{padding:13px}.metric{font-size:19px}.form-grid{grid-template-columns:1fr}.field.full,.form-actions{grid-column:auto}}
+:root{
+--bg:#071619;
+--panel:#10272a;
+--panel2:#153236;
+--line:#244448;
+--text:#e9f4ef;
+--muted:#9bb4ad;
+--green:#39d98a;
+--green2:#1da96b;
+--red:#ff7777;
+--gold:#e8c879
+}
+
+*{box-sizing:border-box}
+
+body{
+margin:0;
+background:linear-gradient(145deg,#061316,#0b2023 55%,#071619);
+color:var(--text);
+font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif
+}
+
+.wrap{max-width:1120px;margin:auto;padding:28px 20px 60px}
+
+.top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:16px;
+margin-bottom:26px
+}
+
+.brand{display:flex;align-items:center;gap:12px}
+
+.logo{
+width:44px;height:44px;border-radius:14px;
+background:linear-gradient(135deg,#39d98a,#167b55);
+display:grid;place-items:center;
+color:#062017;font-weight:900;font-size:23px
+}
+
+.brand h1{font-size:21px;margin:0}
+.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}
+
+.top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+select,input,button{font:inherit}
+
+select,.field input,.field select,.goal-controls input{
+background:#0b2023;border:1px solid var(--line);
+border-radius:10px;color:var(--text);
+padding:10px 12px;outline:none
+}
+
+button{
+border:0;border-radius:10px;padding:11px 15px;
+background:var(--green);color:#062017;
+font-weight:750;cursor:pointer
+}
+
+button:hover{filter:brightness(1.06)}
+button.secondary{background:#19383a;color:var(--text);border:1px solid var(--line)}
+button.danger{background:#49292b;color:#ffdada}
+
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+
+.card{
+background:linear-gradient(160deg,#122b2e,#0e2427);
+border:1px solid var(--line);border-radius:17px;
+padding:18px;box-shadow:0 12px 30px #00000014
+}
+
+.metric-label{color:var(--muted);font-size:13px}
+.metric{font-size:26px;font-weight:800;margin:8px 0 2px;letter-spacing:-.7px}
+.hint{font-size:12px;color:var(--muted)}
+.positive{color:var(--green)}
+.negative{color:var(--red)}
+
+.section{margin-top:22px}
+
+.section-head{
+display:flex;justify-content:space-between;
+align-items:center;gap:12px;margin-bottom:12px
+}
+
+.section-head h2{font-size:17px;margin:0}
+
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}
+
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:12px;color:var(--muted)}
+.field input,.field select{width:100%}
+.field.full{grid-column:1/-1}
+
+.form-actions{display:flex;gap:9px;grid-column:1/-1}
+
+.transactions{display:flex;flex-direction:column;gap:8px}
+
+.tx{
+display:flex;align-items:center;justify-content:space-between;
+gap:10px;padding:11px 0;border-bottom:1px solid #244448
+}
+
+.tx:last-child{border-bottom:0}
+
+.tx-left{display:flex;align-items:center;gap:11px;min-width:0}
+
+.dot{
+width:37px;height:37px;display:grid;place-items:center;
+border-radius:12px;background:#1a3b3d
+}
+
+.tx-name{font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx-sub{font-size:12px;color:var(--muted)}
+.amount{font-weight:750;white-space:nowrap}
+
+.empty{
+padding:25px;text-align:center;color:var(--muted);
+border:1px dashed var(--line);border-radius:12px
+}
+
+.goal{margin-top:12px}
+
+.goal-row{
+display:flex;justify-content:space-between;gap:10px;font-size:13px
+}
+
+.bar{
+height:9px;border-radius:20px;background:#244448;
+overflow:hidden;margin-top:8px
+}
+
+.bar span{
+display:block;height:100%;
+background:linear-gradient(90deg,#1da96b,#53e69b);
+border-radius:20px
+}
+
+.goal-controls{display:flex;gap:8px;margin-top:10px}
+.goal-controls input{min-width:0;flex:1}
+
+.footer{
+margin-top:25px;color:var(--muted);
+font-size:12px;text-align:center
+}
+
+.pill{
+font-size:11px;padding:4px 8px;border-radius:20px;
+background:#1b3d38;color:#8ce8b7
+}
+
+.small{font-size:12px;color:var(--muted)}
+
+.storage-status{
+font-size:12px;color:var(--green);
+margin-top:12px;text-align:center
+}
+
+@media(max-width:760px){
+.grid{grid-template-columns:repeat(2,1fr)}
+.two{grid-template-columns:1fr}
+.wrap{padding:19px 14px 40px}
+.metric{font-size:22px}
+.top{align-items:flex-start;flex-direction:column}
+.top-actions{width:100%}
+.brand h1{font-size:18px}
+.top-actions select{flex:1}
+}
+
+@media(max-width:390px){
+.grid{gap:9px}
+.card{padding:13px}
+.metric{font-size:19px}
+.form-grid{grid-template-columns:1fr}
+.field.full,.form-actions{grid-column:auto}
+}
 </style>
 </head>
+
 <body>
 <div class="wrap">
+
 <header class="top">
-  <div class="brand"><div class="logo">V</div><div><h1>Vault Finance</h1><p>Expense & Savings Tracker</p></div></div>
+  <div class="brand">
+    <div class="logo">V</div>
+    <div>
+      <h1>Vault Finance</h1>
+      <p>Expense & Savings Tracker</p>
+    </div>
+  </div>
+
   <div class="top-actions">
-    <select id="currency" aria-label="Currency"><option value="AED">AED — UAE Dirham</option><option value="USD">USD — US Dollar</option><option value="EUR">EUR — Euro</option><option value="BDT">BDT — Bangladeshi Taka</option></select>
+    <select id="currency" aria-label="Currency">
+      <option value="AED">AED — UAE Dirham</option>
+      <option value="USD">USD — US Dollar</option>
+      <option value="EUR">EUR — Euro</option>
+      <option value="BDT">BDT — Bangladeshi Taka</option>
+    </select>
+
     <button class="secondary" id="exportBtn">Export CSV</button>
+    <button class="secondary" id="backupBtn">Backup JSON</button>
+    <button class="secondary" id="restoreBtn">Restore Backup</button>
+    <input type="file" id="restoreFile" accept=".json,application/json" hidden>
   </div>
 </header>
 
 <section class="grid">
-  <div class="card"><div class="metric-label">Total Income</div><div class="metric positive" id="incomeTotal">AED 0.00</div><div class="hint">This month</div></div>
-  <div class="card"><div class="metric-label">Total Expenses</div><div class="metric negative" id="expenseTotal">AED 0.00</div><div class="hint">This month</div></div>
-  <div class="card"><div class="metric-label">Available Balance</div><div class="metric" id="balanceTotal">AED 0.00</div><div class="hint">Income minus expenses</div></div>
-  <div class="card"><div class="metric-label">Savings Rate</div><div class="metric positive" id="savingsRate">0%</div><div class="hint">Based on this month's income</div></div>
+  <div class="card">
+    <div class="metric-label">Total Income</div>
+    <div class="metric positive" id="incomeTotal">AED 0.00</div>
+    <div class="hint">This month</div>
+  </div>
+
+  <div class="card">
+    <div class="metric-label">Total Expenses</div>
+    <div class="metric negative" id="expenseTotal">AED 0.00</div>
+    <div class="hint">This month</div>
+  </div>
+
+  <div class="card">
+    <div class="metric-label">Available Balance</div>
+    <div class="metric" id="balanceTotal">AED 0.00</div>
+    <div class="hint">Income minus expenses</div>
+  </div>
+
+  <div class="card">
+    <div class="metric-label">Savings Rate</div>
+    <div class="metric positive" id="savingsRate">0%</div>
+    <div class="hint">Based on this month's income</div>
+  </div>
 </section>
 
 <section class="section two">
+
   <div class="card">
-    <div class="section-head"><h2>Add a transaction</h2><span class="pill">Quick entry</span></div>
+    <div class="section-head">
+      <h2>Add a transaction</h2>
+      <span class="pill">Quick entry</span>
+    </div>
+
     <form id="txForm" class="form-grid">
-      <div class="field"><label for="type">Type</label><select id="type"><option value="expense">Expense</option><option value="income">Income</option></select></div>
-      <div class="field"><label for="amount">Amount</label><input id="amount" type="number" min="0.01" step="0.01" placeholder="e.g. 250" required></div>
-      <div class="field"><label for="category">Category</label><select id="category"><option>Food</option><option>Transport</option><option>Housing</option><option>Bills</option><option>Shopping</option><option>Health</option><option>Salary</option><option>Other</option></select></div>
-      <div class="field"><label for="date">Date</label><input id="date" type="date" required></div>
-      <div class="field full"><label for="note">Note (optional)</label><input id="note" type="text" maxlength="70" placeholder="What was it for?"></div>
-      <div class="form-actions"><button type="submit">+ Add transaction</button><button type="reset" class="secondary">Clear</button></div>
+
+      <div class="field">
+        <label for="type">Type</label>
+        <select id="type">
+          <option value="expense">Expense</option>
+          <option value="income">Income</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="amount">Amount</label>
+        <input id="amount" type="number" min="0.01" step="0.01" placeholder="e.g. 250" required>
+      </div>
+
+      <div class="field">
+        <label for="category">Category</label>
+        <select id="category">
+          <option>Food</option>
+          <option>Transport</option>
+          <option>Housing</option>
+          <option>Bills</option>
+          <option>Shopping</option>
+          <option>Health</option>
+          <option>Salary</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="date">Date</label>
+        <input id="date" type="date" required>
+      </div>
+
+      <div class="field full">
+        <label for="note">Note (optional)</label>
+        <input id="note" type="text" maxlength="70" placeholder="What was it for?">
+      </div>
+
+      <div class="form-actions">
+        <button type="submit">+ Add transaction</button>
+        <button type="reset" class="secondary">Clear</button>
+      </div>
+
     </form>
   </div>
+
   <div class="card">
-    <div class="section-head"><h2>Savings goal</h2><span class="pill">Your target</span></div>
+    <div class="section-head">
+      <h2>Savings goal</h2>
+      <span class="pill">Your target</span>
+    </div>
+
     <div class="metric" id="goalSaved">AED 0.00</div>
     <div class="small" id="goalCaption">Set a goal and track your progress</div>
-    <div class="bar"><span id="goalBar" style="width:0%"></span></div>
-    <div class="goal-row" style="margin-top:8px"><span>Progress</span><strong id="goalPercent">0%</strong></div>
-    <div class="goal-controls"><input id="goalInput" type="number" min="1" step="1" placeholder="Savings target"><button id="saveGoal">Set goal</button></div>
-    <p class="small">Add money saved as an “Income” transaction and choose “Other” or “Salary” for now. A dedicated savings transfer feature can be added next.</p>
+
+    <div class="bar">
+      <span id="goalBar" style="width:0%"></span>
+    </div>
+
+    <div class="goal-row" style="margin-top:8px">
+      <span>Progress</span>
+      <strong id="goalPercent">0%</strong>
+    </div>
+
+    <div class="goal-controls">
+      <input id="goalInput" type="number" min="1" step="1" placeholder="Savings target">
+      <button id="saveGoal" type="button">Set goal</button>
+    </div>
+
+    <p class="small">
+      Add money saved as an Income transaction and choose Other or Salary for now.
+      A dedicated savings transfer feature can be added later.
+    </p>
   </div>
+
 </section>
 
 <section class="section card">
-  <div class="section-head"><h2>Recent transactions</h2><span class="small" id="txCount">0 records</span></div>
-  <div class="transactions" id="transactions"><div class="empty">No transactions yet. Add your first income or expense above.</div></div>
+  <div class="section-head">
+    <h2>Recent transactions</h2>
+    <span class="small" id="txCount">0 records</span>
+  </div>
+
+  <div class="transactions" id="transactions">
+    <div class="empty">No transactions yet. Add your first income or expense above.</div>
+  </div>
 </section>
-<p class="footer">Your entries are saved in this browser on this device. Export a CSV backup regularly.</p>
+
+<div class="storage-status" id="storageStatus">
+  Local device storage enabled
 </div>
+
+<p class="footer">
+  Your entries are stored privately in this browser on this device.
+  Backup regularly to protect your data.
+</p>
+
+</div>
+
 <script>
 const $ = id => document.getElementById(id);
-const KEY = 'vault-finance-v1';
-let state = {transactions:[], goal:0, currency:'AED'};
-try { const saved = JSON.parse(localStorage.getItem(KEY)); if(saved) state = {...state,...saved}; } catch(e) {}
-const today = new Date();
-$('date').value = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
-$('currency').value = state.currency || 'AED';
-function persist(){localStorage.setItem(KEY,JSON.stringify(state));}
-function money(n){return new Intl.NumberFormat(undefined,{style:'currency',currency:state.currency,maximumFractionDigits:2}).format(n||0);}
-function monthKey(d){return d.slice(0,7);}
-function render(){
-  const key = monthKey($('date').value || $('today')?.value || new Date().toISOString().slice(0,10));
-  const monthTx = state.transactions.filter(t=>monthKey(t.date)===key);
-  const income = monthTx.filter(t=>t.type==='income').reduce((s,t)=>s+t.amount,0);
-  const expense = monthTx.filter(t=>t.type==='expense').reduce((s,t)=>s+t.amount,0);
-  const balance = income-expense;
-  $('incomeTotal').textContent=money(income); $('expenseTotal').textContent=money(expense);
-  $('balanceTotal').textContent=money(balance); $('balanceTotal').className='metric '+(balance>=0?'positive':'negative');
-  $('savingsRate').textContent=(income>0?Math.max(0,balance/income*100):0).toFixed(1)+'%';
-  $('goalSaved').textContent=money(Math.max(0,balance));
-  $('goalCaption').textContent=state.goal>0?'Target: '+money(state.goal):'Set a goal and track your progress';
-  const pct=state.goal>0?Math.min(100,Math.max(0,balance)/state.goal*100):0;
-  $('goalBar').style.width=pct+'%'; $('goalPercent').textContent=pct.toFixed(1)+'%';
-  const sorted=[...state.transactions].sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
-  $('txCount').textContent=sorted.length+' records';
-  $('transactions').innerHTML=sorted.length?sorted.map(t=>`<div class="tx"><div class="tx-left"><div class="dot">${t.type==='income'?'↙':'↗'}</div><div style="min-width:0"><div class="tx-name">${escapeHtml(t.note||t.category)}</div><div class="tx-sub">${escapeHtml(t.category)} · ${t.date}</div></div></div><div style="display:flex;align-items:center;gap:10px"><span class="amount ${t.type==='income'?'positive':'negative'}">${t.type==='income'?'+':'−'}${money(t.amount)}</span><button class="danger" style="padding:6px 9px" data-delete="${t.id}" aria-label="Delete transaction">×</button></div></div>`).join(''):'<div class="empty">No transactions yet. Add your first income or expense above.</div>';
+
+const DB_NAME = 'VaultFinanceDB';
+const DB_VERSION = 1;
+const OLD_KEY = 'vault-finance-v1';
+
+let db;
+
+let state = {
+  transactions: [],
+  goal: 0,
+  currency: 'AED'
+};
+
+function openDatabase() {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open(DB_NAME, DB_VERSION);
+
+    request.onupgradeneeded = event => {
+      const database = event.target.result;
+
+      if (!database.objectStoreNames.contains('transactions')) {
+        database.createObjectStore('transactions', {keyPath: 'id'});
+      }
+
+      if (!database.objectStoreNames.contains('settings')) {
+        database.createObjectStore('settings', {keyPath: 'key'});
+      }
+    };
+
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
 }
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-$('txForm').addEventListener('submit',e=>{e.preventDefault();const amount=Number($('amount').value);if(!Number.isFinite(amount)||amount<=0)return;state.transactions.push({id:Date.now(),type:$('type').value,amount,category:$('category').value,date:$('date').value,note:$('note').value.trim()});persist();$('amount').value='';$('note').value='';render();});
-$('transactions').addEventListener('click',e=>{const b=e.target.closest('[data-delete]');if(!b)return;if(confirm('Delete this transaction?')){state.transactions=state.transactions.filter(t=>t.id!==Number(b.dataset.delete));persist();render();}});
-$('currency').addEventListener('change',e=>{state.currency=e.target.value;persist();render();});
-$('saveGoal').addEventListener('click',()=>{const n=Number($('goalInput').value);if(n>0){state.goal=n;persist();render();$('goalInput').value='';}});
-$('exportBtn').addEventListener('click',()=>{const rows=[['Date','Type','Category','Amount','Note'],...state.transactions.map(t=>[t.date,t.type,t.category,t.amount,t.note])];const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='vault-transactions.csv';a.click();URL.revokeObjectURL(url);});
-persist();render();
+
+function saveItem(storeName, item) {
+  return new Promise((resolve, reject) => {
+    const transaction = db.transaction(storeName, 'readwrite');
+    transaction.objectStore(storeName).put(item);
+
+    transaction.oncomplete = resolve;
+    transaction.onerror = () => reject(transaction.error);
+    transaction.onabort = () => reject(transaction.error);
+  });
+}
+
+function getAll(storeName) {
+  return new Promise((resolve, reject) => {
+    const request = db.transaction(storeName, 'readonly')
+      .objectStore(storeName).getAll();
+
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+}
+
+function deleteItem(storeName, id) {
+  return new Promise((resolve, reject) => {
+    const transaction = db.transaction(storeName, 'readwrite');
+    transaction.objectStore(storeName).delete(id);
+
+    transaction.oncomplete = resolve;
+    transaction.onerror = () => reject(transaction.error);
+  });
+}
+
+async function migrateOldData() {
+  const migrationDone = localStorage.getItem('vault-indexeddb-migrated');
+
+  if (migrationDone === 'yes') return;
+
+  const oldData = localStorage.getItem(OLD_KEY);
+
+  if (oldData) {
+    try {
+      const old = JSON.parse(oldData);
+
+      if (Array.isArray(old.transactions)) {
+        for (const item of old.transactions) {
+          if (
+            item &&
+            Number.isFinite(Number(item.id)) &&
+            Number.isFinite(Number(item.amount)) &&
+            item.date
+          ) {
+            await saveItem('transactions', {
+              ...item,
+              id: Number(item.id),
+              amount: Number(item.amount)
+            });
+          }
+        }
+      }
+
+      await saveItem('settings', {
+        key: 'goal',
+        value: Number(old.goal) || 0
+      });
+
+      await saveItem('settings', {
+        key: 'currency',
+        value: old.currency || 'AED'
+      });
+
+    } catch (error) {
+      console.error('Old data migration failed:', error);
+      throw error;
+    }
+  }
+
+  localStorage.setItem('vault-indexeddb-migrated', 'yes');
+}
+
+async function loadData() {
+  state.transactions = await getAll('transactions');
+
+  const settings = await getAll('settings');
+
+  state.goal = 0;
+  state.currency = 'AED';
+
+  settings.forEach(item => {
+    if (item.key === 'goal') state.goal = Number(item.value) || 0;
+    if (item.key === 'currency') state.currency = item.value || 'AED';
+  });
+}
+
+function money(amount) {
+  return new Intl.NumberFormat(undefined, {
+    style: 'currency',
+    currency: state.currency,
+    maximumFractionDigits: 2
+  }).format(Number(amount) || 0);
+}
+
+function monthKey(date) {
+  return String(date).slice(0, 7);
+}
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[char]);
+}
+
+function render() {
+  const selectedDate = $('date').value ||
+    new Date().toISOString().slice(0, 10);
+
+  const selectedMonth = monthKey(selectedDate);
+
+  const monthTransactions = state.transactions.filter(
+    item => monthKey(item.date) === selectedMonth
+  );
+
+  const income = monthTransactions
+    .filter(item => item.type === 'income')
+    .reduce((sum, item) => sum + Number(item.amount), 0);
+
+  const expense = monthTransactions
+    .filter(item => item.type === 'expense')
+    .reduce((sum, item) => sum + Number(item.amount), 0);
+
+  const balance = income - expense;
+
+  $('incomeTotal').textContent = money(income);
+  $('expenseTotal').textContent = money(expense);
+  $('balanceTotal').textContent = money(balance);
+
+  $('balanceTotal').className =
+    'metric ' + (balance >= 0 ? 'positive' : 'negative');
+
+  $('savingsRate').textContent =
+    (income > 0 ? Math.max(0, balance / income * 100) : 0)
+      .toFixed(1) + '%';
+
+  $('goalSaved').textContent = money(Math.max(0, balance));
+
+  $('goalCaption').textContent = state.goal > 0
+    ? 'Target: ' + money(state.goal)
+    : 'Set a goal and track your progress';
+
+  const percent = state.goal > 0
+    ? Math.min(100, Math.max(0, balance) / state.goal * 100)
+    : 0;
+
+  $('goalBar').style.width = percent + '%';
+  $('goalPercent').textContent = percent.toFixed(1) + '%';
+
+  const sorted = [...state.transactions].sort(
+    (a, b) => String(b.date).localeCompare(String(a.date)) ||
+      Number(b.id) - Number(a.id)
+  );
+
+  $('txCount').textContent = sorted.length + ' records';
+
+  $('transactions').innerHTML = sorted.length
+    ? sorted.map(item => `
+      <div class="tx">
+        <div class="tx-left">
+          <div class="dot">${item.type === 'income' ? '↙' : '↗'}</div>
+          <div style="min-width:0">
+            <div class="tx-name">${escapeHtml(item.note || item.category)}</div>
+            <div class="tx-sub">${escapeHtml(item.category)} · ${escapeHtml(item.date)}</div>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:10px">
+          <span class="amount ${item.type === 'income' ? 'positive' : 'negative'}">
+            ${item.type === 'income' ? '+' : '−'}${money(item.amount)}
+          </span>
+          <button class="danger" style="padding:6px 9px"
+            data-delete="${Number(item.id)}"
+            aria-label="Delete transaction">×</button>
+        </div>
+      </div>
+    `).join('')
+    : '<div class="empty">No transactions yet. Add your first income or expense above.</div>';
+}
+
+$('txForm').addEventListener('submit', async event => {
+  event.preventDefault();
+
+  const amount = Number($('amount').value);
+  const date = $('date').value;
+
+  if (!Number.isFinite(amount) || amount <= 0 || !date) return;
+
+  const item = {
+    id: Date.now(),
+    type: $('type').value,
+    amount,
+    category: $('category').value,
+    date,
+    note: $('note').value.trim()
+  };
+
+  try {
+    await saveItem('transactions', item);
+
+    state.transactions.push(item);
+
+    $('amount').value = '';
+    $('note').value = '';
+
+    render();
+    $('storageStatus').textContent = '✓ Transaction saved on this device';
+
+  } catch (error) {
+    alert('Could not save transaction. Please try again.');
+    console.error(error);
+  }
+});
+
+$('transactions').addEventListener('click', async event => {
+  const button = event.target.closest('[data-delete]');
+
+  if (!button) return;
+
+  if (!confirm('Delete this transaction?')) return;
+
+  const id = Number(button.dataset.delete);
+
+  try {
+    await deleteItem('transactions', id);
+
+    state.transactions = state.transactions.filter(
+      item => Number(item.id) !== id
+    );
+
+    render();
+
+  } catch (error) {
+    alert('Could not delete transaction.');
+  }
+});
+
+$('currency').addEventListener('change', async event => {
+  state.currency = event.target.value;
+
+  try {
+    await saveItem('settings', {
+      key: 'currency',
+      value: state.currency
+    });
+
+    render();
+  } catch (error) {
+    alert('Could not save currency setting.');
+  }
+});
+
+$('saveGoal').addEventListener('click', async () => {
+  const amount = Number($('goalInput').value);
+
+  if (!Number.isFinite(amount) || amount <= 0) {
+    alert('Please enter a valid savings target.');
+    return;
+  }
+
+  try {
+    await saveItem('settings', {
+      key: 'goal',
+      value: amount
+    });
+
+    state.goal = amount;
+    $('goalInput').value = '';
+
+    render();
+
+  } catch (error) {
+    alert('Could not save savings goal.');
+  }
+});
+
+$('exportBtn').addEventListener('click', () => {
+  const rows = [
+    ['Date', 'Type', 'Category', 'Amount', 'Note'],
+    ...state.transactions.map(item => [
+      item.date,
+      item.type,
+      item.category,
+      item.amount,
+      item.note
+    ])
+  ];
+
+  const csv = rows.map(row =>
+    row.map(value =>
+      '"' + String(value ?? '').replace(/"/g, '""') + '"'
+    ).join(',')
+  ).join('\n');
+
+  const blob = new Blob(['\uFEFF' + csv], {
+    type: 'text/csv;charset=utf-8'
+  });
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+
+  link.href = url;
+  link.download = 'vault-transactions.csv';
+  link.click();
+
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+$('backupBtn').addEventListener('click', () => {
+  const backup = {
+    app: 'Vault Finance',
+    version: 1,
+    backupDate: new Date().toISOString(),
+    transactions: state.transactions,
+    goal: state.goal,
+    currency: state.currency
+  };
+
+  const blob = new Blob(
+    [JSON.stringify(backup, null, 2)],
+    {type: 'application/json'}
+  );
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+
+  link.href = url;
+  link.download = 'vault-finance-backup.json';
+  link.click();
+
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+$('restoreBtn').addEventListener('click', () => {
+  $('restoreFile').click();
+});
+
+$('restoreFile').addEventListener('change', async event => {
+  const file = event.target.files[0];
+
+  if (!file) return;
+
+  try {
+    const backup = JSON.parse(await file.text());
+
+    if (
+      backup.app !== 'Vault Finance' ||
+      !Array.isArray(backup.transactions) ||
+      !backup.transactions.every(item =>
+        item &&
+        Number.isFinite(Number(item.id)) &&
+        Number.isFinite(Number(item.amount)) &&
+        ['income', 'expense'].includes(item.type) &&
+        typeof item.date === 'string'
+      )
+    ) {
+      throw new Error('Invalid backup');
+    }
+
+    if (!confirm(
+      'Restore this backup? Your current transactions and savings goal will be replaced.'
+    )) {
+      return;
+    }
+
+    await new Promise((resolve, reject) => {
+      const transaction = db.transaction(
+        ['transactions', 'settings'],
+        'readwrite'
+      );
+
+      const transactionStore = transaction.objectStore('transactions');
+      const settingsStore = transaction.objectStore('settings');
+
+      transactionStore.clear();
+
+      backup.transactions.forEach(item => {
+        transactionStore.put({
+          ...item,
+          id: Number(item.id),
+          amount: Number(item.amount)
+        });
+      });
+
+      settingsStore.put({
+        key: 'goal',
+        value: Number(backup.goal) || 0
+      });
+
+      settingsStore.put({
+        key: 'currency',
+        value: backup.currency || 'AED'
+      });
+
+      transaction.oncomplete = resolve;
+      transaction.onerror = () => reject(transaction.error);
+      transaction.onabort = () => reject(transaction.error);
+    });
+
+    await loadData();
+
+    $('currency').value = state.currency;
+    render();
+
+    alert('Backup restored successfully!');
+
+  } catch (error) {
+    console.error(error);
+    alert('Could not restore. Please select a valid Vault Finance backup.');
+  } finally {
+    event.target.value = '';
+  }
+});
+
+async function init() {
+  try {
+    if (!('indexedDB' in window)) {
+      throw new Error('IndexedDB is not supported in this browser.');
+    }
+
+    db = await openDatabase();
+
+    await migrateOldData();
+    await loadData();
+
+    const today = new Date();
+    $('date').value =
+      today.getFullYear() + '-' +
+      String(today.getMonth() + 1).padStart(2, '0') + '-' +
+      String(today.getDate()).padStart(2, '0');
+
+    $('currency').value = state.currency;
+
+    render();
+
+    if (navigator.storage && navigator.storage.persist) {
+      try {
+        const granted = await navigator.storage.persist();
+
+        $('storageStatus').textContent = granted
+          ? '✓ Persistent storage enabled on this device'
+          : '✓ Local storage enabled — please keep regular backups';
+      } catch (error) {
+        $('storageStatus').textContent =
+          '✓ Local device storage enabled — please keep regular backups';
+      }
+    }
+
+  } catch (error) {
+    console.error(error);
+
+    $('storageStatus').textContent = 'Storage could not be opened';
+
+    alert(
+      'Vault Finance could not open local storage. Please use an updated browser and try again.'
+    );
+  }
+}
+
+init();
 </script>
+
 </body>
 </html>
